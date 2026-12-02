@@ -945,43 +945,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 241938676}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
 --- !u!4 &241938674 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
   m_PrefabInstance: {fileID: 241938673}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &241938675 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
-  m_PrefabInstance: {fileID: 241938673}
-  m_PrefabAsset: {fileID: 0}
---- !u!195 &241938676
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 241938675}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 10
-  avoidancePriority: 55
-  m_AngularSpeed: 240
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 0
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1001 &251661551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1279,6 +1249,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 322262569}
+  - component: {fileID: 322262571}
+  - component: {fileID: 322262570}
   m_Layer: 0
   m_Name: Follower_3
   m_TagString: Untagged
@@ -1302,6 +1274,46 @@ Transform:
   - {fileID: 1724972089}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!195 &322262570
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322262568}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 10
+  avoidancePriority: 55
+  m_AngularSpeed: 240
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 0
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &322262571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322262568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be5bd3330e0c28c43bc14417bb7f21b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FormationFollower
+  formation: {fileID: 1124024573}
+  slotIndex: 2
+  repathInterval: 0.15
+  catchUpDistance: 3
+  catchUpMultiplier: 1.6
+  sampleDistance: 2
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -2661,7 +2673,7 @@ Transform:
   m_GameObject: {fileID: 829364115}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.18, y: 0.38, z: -8.02}
+  m_LocalPosition: {x: -11.53, y: 0.38, z: -6.43}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3755,6 +3767,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1124024572}
+  - component: {fileID: 1124024573}
   m_Layer: 0
   m_Name: Formation
   m_TagString: Untagged
@@ -3777,6 +3790,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1124024573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124024571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e69d56d7a86089449d08b4707ec7e92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FormationManager
+  leader: {fileID: 1851353006}
+  slotOffsets:
+  - {x: -1.5, y: 0, z: -1.5}
+  - {x: 1.5, y: 0, z: -1.5}
+  - {x: 0, y: 0, z: -3}
 --- !u!1001 &1124642698
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3832,43 +3862,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1124642701}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
 --- !u!4 &1124642699 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
   m_PrefabInstance: {fileID: 1124642698}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1124642700 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
-  m_PrefabInstance: {fileID: 1124642698}
-  m_PrefabAsset: {fileID: 0}
---- !u!195 &1124642701
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1124642700}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 10
-  avoidancePriority: 55
-  m_AngularSpeed: 240
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 0
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &1145369801
 GameObject:
   m_ObjectHideFlags: 0
@@ -5308,43 +5308,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1724972091}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
 --- !u!4 &1724972089 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
   m_PrefabInstance: {fileID: 1724972088}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1724972090 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cbdc89351e1f54c46865a2d672f9b89b, type: 3}
-  m_PrefabInstance: {fileID: 1724972088}
-  m_PrefabAsset: {fileID: 0}
---- !u!195 &1724972091
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1724972090}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 10
-  avoidancePriority: 55
-  m_AngularSpeed: 240
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 0
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1001 &1727663738
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5986,6 +5956,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1927633227}
+  - component: {fileID: 1927633229}
+  - component: {fileID: 1927633228}
   m_Layer: 0
   m_Name: Follower_2
   m_TagString: Untagged
@@ -6009,6 +5981,46 @@ Transform:
   - {fileID: 1124642699}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!195 &1927633228
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927633226}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 10
+  avoidancePriority: 55
+  m_AngularSpeed: 240
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 0
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &1927633229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927633226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be5bd3330e0c28c43bc14417bb7f21b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FormationFollower
+  formation: {fileID: 1124024573}
+  slotIndex: 1
+  repathInterval: 0.15
+  catchUpDistance: 3
+  catchUpMultiplier: 1.6
+  sampleDistance: 2
 --- !u!1001 &1939582655
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6142,6 +6154,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1947716708}
+  - component: {fileID: 1947716710}
+  - component: {fileID: 1947716709}
   m_Layer: 0
   m_Name: Follower_1
   m_TagString: Untagged
@@ -6165,6 +6179,46 @@ Transform:
   - {fileID: 241938674}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!195 &1947716709
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947716707}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 10
+  avoidancePriority: 55
+  m_AngularSpeed: 240
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 0
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &1947716710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947716707}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be5bd3330e0c28c43bc14417bb7f21b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FormationFollower
+  formation: {fileID: 1124024573}
+  slotIndex: 0
+  repathInterval: 0.15
+  catchUpDistance: 3
+  catchUpMultiplier: 1.6
+  sampleDistance: 2
 --- !u!1001 &1956731354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6227,6 +6281,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1793dda0d864f8841b10f0d3e75b9ee7, type: 3}
   m_PrefabInstance: {fileID: 1956731354}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1961570377
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1961570378}
+  m_Layer: 0
+  m_Name: Hive
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1961570378
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961570377}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.3, y: 2.25, z: -9.02}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1990138232
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6684,3 +6769,4 @@ SceneRoots:
   - {fileID: 1927633227}
   - {fileID: 322262569}
   - {fileID: 1124024572}
+  - {fileID: 1961570378}
