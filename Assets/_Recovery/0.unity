@@ -1265,7 +1265,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40338916, y: -0, z: -0, w: 0.9150285}
-  m_LocalPosition: {x: 0, y: 22.08, z: -28.11}
+  m_LocalPosition: {x: 0.8, y: 29.56, z: -34.94}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1644,7 +1644,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 4aadf42f9265dbf4c9148b1ec424c9c0, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: ee63e6b54d9906a42b9c7ca873abd7a4, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &426688403
 Transform:
@@ -2537,7 +2537,7 @@ Transform:
   m_GameObject: {fileID: 829364115}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.26486, y: 0.38, z: 5.12042}
+  m_LocalPosition: {x: 6.18, y: 0.38, z: -8.02}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3135,13 +3135,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
-  m_fontSizeBase: 18
+  m_fontSize: 22
+  m_fontSizeBase: 22
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -3198,7 +3198,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: d9a501b432f19b141ac8d6f8d0d82706, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.20042515
+      value: -1.84
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d9a501b432f19b141ac8d6f8d0d82706, type: 3}
       propertyPath: m_LocalPosition.y
