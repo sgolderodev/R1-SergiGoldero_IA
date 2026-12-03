@@ -23,7 +23,12 @@ public class Flock : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, target,
                                                   manager.rotationSpeed * Time.deltaTime);
         }
-        transform.Translate(0f, 0f, speed * Time.deltaTime);
+        float distanceToGoal = Vector3.Distance(transform.position, manager.Goal);
+        float currentSpeed = distanceToGoal > manager.maxDistanceFromGoal
+            ? speed * manager.catchUpMultiplier
+            : speed;
+
+        transform.Translate(0f, 0f, currentSpeed * Time.deltaTime);
     }
 
     Vector3 ComputeDirection()

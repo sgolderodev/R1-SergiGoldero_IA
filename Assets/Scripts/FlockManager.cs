@@ -28,10 +28,15 @@ public class FlockManager : MonoBehaviour
     public float goalJitterRadius = 1f;
     public float goalChangeInterval = 2f;
 
+    [Header("Líder")]
+    public Transform leader;
+    public float catchUpMultiplier = 1.8f;
+
     public Flock[] Insects { get; private set; }
     public Vector3 Goal { get; set; }
 
     float goalTimer;
+    Vector3 goalOffset;
 
     void Start()
     {
@@ -58,7 +63,10 @@ public class FlockManager : MonoBehaviour
         if (goalTimer <= 0f)
         {
             goalTimer = goalChangeInterval;
-            Goal = transform.position + Random.insideUnitSphere * goalJitterRadius;
+            goalOffset = Random.insideUnitSphere * goalJitterRadius;
         }
+
+        Vector3 center = leader != null ? leader.position : transform.position;
+        Goal = center + goalOffset;
     }
 }
