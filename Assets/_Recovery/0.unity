@@ -6290,6 +6290,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1961570378}
+  - component: {fileID: 1961570379}
   m_Layer: 0
   m_Name: Hive
   m_TagString: Untagged
@@ -6306,12 +6307,40 @@ Transform:
   m_GameObject: {fileID: 1961570377}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.3, y: 2.25, z: -9.02}
+  m_LocalPosition: {x: -8.799, y: 1.399, z: -7.739}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1961570379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1961570377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36276d56a79381c4790f8610fcff3cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlockManager
+  insectPrefab: {fileID: 4507997567712379207, guid: faa0ce5ae9603744ea0682f7c9d50454, type: 3}
+  insectCount: 20
+  spawnRadius: 1.5
+  maxDistanceFromGoal: 4
+  minHeight: 0.5
+  minSpeed: 1.5
+  maxSpeed: 3
+  rotationSpeed: 4
+  neighbourDistance: 1.5
+  separationDistance: 0.4
+  separationWeight: 1.5
+  alignmentWeight: 1
+  cohesionWeight: 1
+  goalWeight: 0.8
+  goalJitterRadius: 1
+  goalChangeInterval: 2
 --- !u!1001 &1990138232
 PrefabInstance:
   m_ObjectHideFlags: 0
